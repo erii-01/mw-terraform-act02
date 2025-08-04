@@ -1,0 +1,19 @@
+[all:vars]
+ansible_ssh_common_args='-o StrictHostKeyChecking=no'
+
+[webservers]
+%{ for host in webservers ~}
+${host} ansible_host=${hosts[host].ip_address} ansible_user=${hosts[host].user}
+%{ endfor ~}
+
+[databases]
+%{ for host in databases ~}
+${host} ansible_host=${hosts[host].ip_address} ansible_user=${hosts[host].user}
+%{ endfor ~}
+
+[other_hosts]
+%{ for host, details in hosts ~}
+%{ if !contains(webservers, host) && !contains(databases, host) ~}
+${host} ansible_host=${details.ip_address} ansible_user=${details.user}
+%{ endif ~}
+%{ endfor ~}

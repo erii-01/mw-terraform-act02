@@ -1,0 +1,18 @@
+all:
+  hosts:
+%{ for name, details in hosts ~}
+    ${name}:
+      ansible_host: ${details.ip_address}
+      ansible_user: ${details.user}
+%{ endfor ~}
+  children:
+    webservers:
+      hosts:
+%{ for host in webservers ~}
+        ${host}:
+%{ endfor ~}
+    databases:
+      hosts:
+%{ for host in databases ~}
+        ${host}:
+%{ endfor ~}
